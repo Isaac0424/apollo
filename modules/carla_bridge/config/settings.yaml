@@ -1,0 +1,13 @@
+carla:
+  host: '127.0.0.1'
+  port: 2000
+  timeout: 30
+  passive: False
+  synchronous_mode: True
+  synchronous_mode_wait_for_vehicle_control_command: False
+  fixed_delta_seconds: 0.05
+  register_all_sensors: True
+  town: 'Town04'
+  ego_vehicle:
+    drivetrain: single   # 6speed or single; change with Carla-Apollo/scripts/set_drivetrain.sh
+    role_name: ["hero", "ego_vehicle"]
