@@ -1,0 +1,2739 @@
+max_path_remain_when_stopped: 0.1
+control_test_duration: -1
+enable_csv_debug: false
+enable_speed_station_preview: false
+is_control_test_mode: false
+use_preview_speed_for_table: false
+enable_input_timestamp_check: false
+max_localization_miss_num : 20
+max_planning_miss_num: 20
+max_acceleration_when_stopped : 0.01
+steer_angle_rate: 100
+enable_gain_scheduler: true
+set_steer_limit: true
+enable_slope_offset: false
+enable_persistent_estop: false
+
+control_period: 0.01
+trajectory_period: 0.1
+chassis_period: 0.01
+localization_period: 0.01
+max_status_interval_sec: 0.1
+max_planning_interval_sec: 0.2
+max_planning_delay_threshold: 4.0
+action: STOP
+soft_estop_brake: 50.0
+active_controllers: LAT_CONTROLLER
+active_controllers: LON_CONTROLLER
+max_steering_percentage_allowed: 100
+minimum_speed_resolution: 0.2
+query_relative_time: 0.8
+minimum_speed_protection: 0.1
+lat_controller_conf {
+  enable_look_ahead_back_control: true
+  lookahead_station: 1.4
+  lookback_station: 1.4
+  ts: 0.01
+  preview_window: 0
+  cf: 155494.663
+  cr: 155494.663
+  mass_fl: 424
+  mass_fr: 424
+  mass_rl: 424
+  mass_rr: 424
+  eps: 0.01
+  matrix_q: 1.0
+  matrix_q: 0.0
+  matrix_q: 1.0
+  matrix_q: 0.0
+  reverse_matrix_q: 1.0
+  reverse_matrix_q: 0.0
+  reverse_matrix_q: 1.0
+  reverse_matrix_q: 0.0
+  cutoff_freq: 10
+  mean_filter_window_size: 10
+  max_iteration: 150
+  max_lateral_acceleration: 5.0
+  enable_reverse_leadlag_compensation: false
+  lat_err_gain_scheduler {
+    scheduler {
+      speed: 2.0
+      ratio: 1.0
+    }
+    scheduler {
+      speed: 3.0
+      ratio: 0.5
+    }
+    scheduler {
+      speed: 4.5
+      ratio: 0.05
+    }
+    scheduler {
+      speed: 8.0
+      ratio: 0.03
+    }
+    scheduler {
+      speed: 12.0
+      ratio: 0.01
+    }
+    scheduler {
+      speed: 20.0
+      ratio: 0.005
+    }
+    scheduler {
+      speed: 25.0
+      ratio: 0.0025
+    }
+  }
+  heading_err_gain_scheduler {
+    scheduler {
+      speed: 4.0
+      ratio: 1.0
+    }
+    scheduler {
+      speed: 8.0
+      ratio: 0.6
+    }
+    scheduler {
+      speed: 12.0
+      ratio: 0.4
+    }
+    scheduler {
+      speed: 20.0
+      ratio: 0.2
+    }
+    scheduler {
+      speed: 25.0
+      ratio: 0.1
+    }
+  }
+  reverse_leadlag_conf {
+    innerstate_saturation_level: 3000
+    alpha: 1.0
+    beta: 1.0
+    tau: 0.0
+  }
+}
+lon_controller_conf {
+  ts: 0.01
+  brake_minimum_action: 0.0
+  throttle_minimum_action: 0.0
+  speed_controller_input_limit: 2.0
+  station_error_limit: 0.5
+  preview_window: 20.0
+  standstill_acceleration: -3.0
+  enable_reverse_leadlag_compensation: false
+  station_pid_conf {
+    integrator_enable: false
+    integrator_saturation_level: 0.3
+    kp: 0.6
+    ki: 0.0
+    kd: 0.0
+  }
+  low_speed_pid_conf {
+    integrator_enable: true
+    integrator_saturation_level: 0.3
+    kp: 2.0
+    ki: 0.1
+    kd: 0.0
+  }
+  high_speed_pid_conf {
+    integrator_enable: true
+    integrator_saturation_level: 0.3
+    kp: 0.6
+    ki: 0.1
+    kd: 0.0
+  }
+  switch_speed: 2.0
+  reverse_station_pid_conf {
+    integrator_enable: false
+    integrator_saturation_level: 0.3
+    kp: 0.6
+    ki: 0.0
+    kd: 0.0
+  }
+  reverse_speed_pid_conf {
+    integrator_enable: true
+    integrator_saturation_level: 0.2
+    kp: 2.0
+    ki: 0.1
+    kd: 0.0
+  }
+  reverse_station_leadlag_conf {
+    innerstate_saturation_level: 1000
+    alpha: 1.0
+    beta: 1.0
+    tau: 0.0
+  }
+  reverse_speed_leadlag_conf {
+    innerstate_saturation_level: 1000
+    alpha: 1.0
+    beta: 1.0
+    tau: 0.0
+  }
+  pitch_angle_filter_conf {
+    cutoff_freq: 5
+  }
+  calibration_table {
+    calibration {
+      speed: 0.0
+      acceleration: -5.379
+      command: -100.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: -4.542
+      command: -85.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: -3.656
+      command: -70.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: -3.162
+      command: -60.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: -2.627
+      command: -50.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: -2.379
+      command: -45.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: -2.143
+      command: -40.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: -2.095
+      command: -35.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: -1.890
+      command: -30.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: -1.660
+      command: -25.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: -1.457
+      command: -20.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: -1.069
+      command: -15.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: -0.860
+      command: -10.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: -0.823
+      command: -6.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: -0.671
+      command: -5.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: -0.661
+      command: -3.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: -0.597
+      command: 0.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: -0.138
+      command: 5.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: 0.362
+      command: 10.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: 0.555
+      command: 15.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: 0.728
+      command: 20.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: 0.914
+      command: 25.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: 1.109
+      command: 30.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: 1.288
+      command: 35.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: 1.504
+      command: 40.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: 1.950
+      command: 45.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: 1.960
+      command: 50.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: 2.219
+      command: 60.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: 2.467
+      command: 70.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: 2.818
+      command: 80.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: 3.127
+      command: 90.0
+    }
+    calibration {
+      speed: 0.0
+      acceleration: 3.732
+      command: 100.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: -5.379
+      command: -100.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: -4.542
+      command: -85.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: -3.656
+      command: -70.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: -3.162
+      command: -60.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: -2.627
+      command: -50.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: -2.379
+      command: -45.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: -2.143
+      command: -40.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: -2.095
+      command: -35.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: -1.890
+      command: -30.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: -1.660
+      command: -25.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: -1.457
+      command: -20.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: -1.069
+      command: -15.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: -0.860
+      command: -10.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: -0.823
+      command: -6.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: -0.671
+      command: -5.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: -0.661
+      command: -3.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: -0.597
+      command: 0.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: -0.138
+      command: 5.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: 0.360
+      command: 10.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: 0.542
+      command: 15.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: 0.736
+      command: 20.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: 0.914
+      command: 25.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: 1.099
+      command: 30.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: 1.293
+      command: 35.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: 1.491
+      command: 40.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: 1.951
+      command: 45.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: 1.961
+      command: 50.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: 2.259
+      command: 60.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: 2.614
+      command: 70.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: 3.000
+      command: 80.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: 3.349
+      command: 90.0
+    }
+    calibration {
+      speed: 2.0
+      acceleration: 3.732
+      command: 100.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: -5.379
+      command: -100.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: -4.542
+      command: -85.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: -3.656
+      command: -70.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: -3.162
+      command: -60.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: -2.627
+      command: -50.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: -2.379
+      command: -45.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: -2.143
+      command: -40.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: -2.095
+      command: -35.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: -1.890
+      command: -30.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: -1.660
+      command: -25.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: -1.457
+      command: -20.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: -1.069
+      command: -15.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: -0.860
+      command: -10.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: -0.823
+      command: -6.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: -0.671
+      command: -5.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: -0.661
+      command: -3.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: -0.597
+      command: 0.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: -0.138
+      command: 5.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: 0.342
+      command: 10.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: 0.505
+      command: 15.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: 0.704
+      command: 20.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: 0.890
+      command: 25.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: 1.090
+      command: 30.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: 1.281
+      command: 35.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: 1.475
+      command: 40.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: 1.963
+      command: 45.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: 1.973
+      command: 50.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: 2.330
+      command: 60.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: 2.796
+      command: 70.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: 3.315
+      command: 80.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: 3.832
+      command: 90.0
+    }
+    calibration {
+      speed: 4.0
+      acceleration: 4.355
+      command: 100.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: -5.379
+      command: -100.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: -4.542
+      command: -85.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: -3.656
+      command: -70.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: -3.162
+      command: -60.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: -2.627
+      command: -50.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: -2.379
+      command: -45.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: -2.143
+      command: -40.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: -2.095
+      command: -35.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: -1.890
+      command: -30.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: -1.660
+      command: -25.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: -1.457
+      command: -20.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: -1.069
+      command: -15.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: -0.860
+      command: -10.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: -0.823
+      command: -6.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: -0.671
+      command: -5.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: -0.661
+      command: -3.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: -0.597
+      command: 0.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: -0.138
+      command: 5.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: 0.342
+      command: 10.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: 0.474
+      command: 15.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: 0.915
+      command: 20.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: 1.188
+      command: 25.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: 1.438
+      command: 30.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: 1.730
+      command: 35.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: 2.000
+      command: 40.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: 2.030
+      command: 45.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: 2.580
+      command: 50.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: 3.190
+      command: 60.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: 3.771
+      command: 70.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: 4.554
+      command: 80.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: 5.177
+      command: 90.0
+    }
+    calibration {
+      speed: 6.0
+      acceleration: 5.853
+      command: 100.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: -5.379
+      command: -100.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: -4.542
+      command: -85.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: -3.656
+      command: -70.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: -3.162
+      command: -60.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: -2.627
+      command: -50.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: -2.379
+      command: -45.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: -2.143
+      command: -40.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: -2.095
+      command: -35.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: -1.890
+      command: -30.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: -1.660
+      command: -25.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: -1.457
+      command: -20.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: -1.069
+      command: -15.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: -0.860
+      command: -10.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: -0.823
+      command: -6.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: -0.671
+      command: -5.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: -0.661
+      command: -3.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: -0.597
+      command: 0.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: -0.138
+      command: 5.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: 0.342
+      command: 10.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: 0.474
+      command: 15.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: 1.128
+      command: 20.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: 1.468
+      command: 25.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: 1.780
+      command: 30.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: 2.173
+      command: 35.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: 2.278
+      command: 40.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: 2.288
+      command: 45.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: 3.244
+      command: 50.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: 3.976
+      command: 60.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: 4.727
+      command: 70.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: 5.495
+      command: 80.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: 6.267
+      command: 90.0
+    }
+    calibration {
+      speed: 8.0
+      acceleration: 7.010
+      command: 100.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: -5.157
+      command: -100.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: -4.423
+      command: -85.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: -3.689
+      command: -70.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: -3.195
+      command: -60.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: -2.658
+      command: -50.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: -2.411
+      command: -45.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: -2.162
+      command: -40.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: -2.095
+      command: -35.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: -1.890
+      command: -30.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: -1.660
+      command: -25.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: -1.457
+      command: -20.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: -1.069
+      command: -15.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: -0.860
+      command: -10.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: -0.823
+      command: -6.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: -0.671
+      command: -5.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: -0.661
+      command: -3.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: -0.597
+      command: 0.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: -0.138
+      command: 5.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: 0.342
+      command: 10.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: 0.474
+      command: 15.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: 1.158
+      command: 20.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: 1.523
+      command: 25.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: 1.860
+      command: 30.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: 2.241
+      command: 35.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: 2.314
+      command: 40.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: 2.324
+      command: 45.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: 3.346
+      command: 50.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: 4.104
+      command: 60.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: 4.880
+      command: 70.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: 5.666
+      command: 80.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: 6.443
+      command: 90.0
+    }
+    calibration {
+      speed: 10.0
+      acceleration: 7.218
+      command: 100.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: -5.227
+      command: -100.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: -4.473
+      command: -85.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: -3.719
+      command: -70.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: -3.225
+      command: -60.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: -2.688
+      command: -50.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: -2.437
+      command: -45.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: -2.188
+      command: -40.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: -2.095
+      command: -35.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: -1.890
+      command: -30.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: -1.660
+      command: -25.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: -1.457
+      command: -20.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: -1.069
+      command: -15.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: -0.860
+      command: -10.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: -0.823
+      command: -6.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: -0.671
+      command: -5.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: -0.661
+      command: -3.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: -0.597
+      command: 0.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: -0.138
+      command: 5.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: 0.342
+      command: 10.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: 0.474
+      command: 15.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: 1.158
+      command: 20.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: 1.555
+      command: 25.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: 1.921
+      command: 30.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: 2.292
+      command: 35.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: 2.343
+      command: 40.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: 2.353
+      command: 45.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: 3.416
+      command: 50.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: 4.177
+      command: 60.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: 4.939
+      command: 70.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: 5.717
+      command: 80.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: 6.465
+      command: 90.0
+    }
+    calibration {
+      speed: 12.0
+      acceleration: 7.204
+      command: 100.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: -5.277
+      command: -100.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: -4.525
+      command: -85.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: -3.771
+      command: -70.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: -3.269
+      command: -60.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: -2.734
+      command: -50.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: -2.478
+      command: -45.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: -2.227
+      command: -40.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: -2.095
+      command: -35.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: -1.890
+      command: -30.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: -1.660
+      command: -25.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: -1.457
+      command: -20.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: -1.069
+      command: -15.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: -0.860
+      command: -10.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: -0.823
+      command: -6.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: -0.671
+      command: -5.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: -0.661
+      command: -3.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: -0.597
+      command: 0.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: -0.138
+      command: 5.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: 0.342
+      command: 10.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: 0.474
+      command: 15.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: 1.158
+      command: 20.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: 1.583
+      command: 25.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: 1.958
+      command: 30.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: 2.333
+      command: 35.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: 2.362
+      command: 40.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: 2.372
+      command: 45.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: 3.444
+      command: 50.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: 4.147
+      command: 60.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: 4.922
+      command: 70.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: 5.682
+      command: 80.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: 6.400
+      command: 90.0
+    }
+    calibration {
+      speed: 14.0
+      acceleration: 7.112
+      command: 100.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: -5.322
+      command: -100.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: -4.571
+      command: -85.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: -3.815
+      command: -70.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: -3.315
+      command: -60.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: -2.778
+      command: -50.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: -2.528
+      command: -45.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: -2.276
+      command: -40.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: -2.095
+      command: -35.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: -1.890
+      command: -30.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: -1.660
+      command: -25.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: -1.457
+      command: -20.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: -1.069
+      command: -15.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: -0.860
+      command: -10.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: -0.823
+      command: -6.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: -0.671
+      command: -5.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: -0.661
+      command: -3.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: -0.597
+      command: 0.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: -0.138
+      command: 5.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: 0.115
+      command: 10.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: 0.474
+      command: 15.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: 1.158
+      command: 20.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: 1.583
+      command: 25.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: 1.938
+      command: 30.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: 2.302
+      command: 35.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: 2.344
+      command: 40.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: 2.354
+      command: 45.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: 3.391
+      command: 50.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: 4.015
+      command: 60.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: 4.829
+      command: 70.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: 5.575
+      command: 80.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: 6.275
+      command: 90.0
+    }
+    calibration {
+      speed: 16.0
+      acceleration: 6.975
+      command: 100.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: -5.371
+      command: -100.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: -4.617
+      command: -85.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: -3.862
+      command: -70.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: -3.363
+      command: -60.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: -2.829
+      command: -50.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: -2.576
+      command: -45.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: -2.324
+      command: -40.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: -2.134
+      command: -35.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: -1.890
+      command: -30.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: -1.660
+      command: -25.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: -1.457
+      command: -20.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: -1.084
+      command: -15.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: -0.860
+      command: -10.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: -0.823
+      command: -6.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: -0.671
+      command: -5.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: -0.661
+      command: -3.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: -0.597
+      command: 0.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: -0.138
+      command: 5.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: 0.115
+      command: 10.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: 0.340
+      command: 15.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: 1.158
+      command: 20.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: 1.583
+      command: 25.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: 1.884
+      command: 30.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: 2.236
+      command: 35.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: 2.304
+      command: 40.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: 2.314
+      command: 45.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: 3.296
+      command: 50.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: 3.995
+      command: 60.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: 4.701
+      command: 70.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: 5.411
+      command: 80.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: 6.092
+      command: 90.0
+    }
+    calibration {
+      speed: 18.0
+      acceleration: 6.736
+      command: 100.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: -5.419
+      command: -100.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: -4.665
+      command: -85.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: -3.912
+      command: -70.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: -3.410
+      command: -60.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: -2.878
+      command: -50.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: -2.631
+      command: -45.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: -2.379
+      command: -40.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: -2.183
+      command: -35.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: -1.933
+      command: -30.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: -1.686
+      command: -25.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: -1.457
+      command: -20.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: -1.118
+      command: -15.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: -0.914
+      command: -10.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: -0.823
+      command: -6.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: -0.683
+      command: -5.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: -0.673
+      command: -3.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: -0.597
+      command: 0.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: -0.138
+      command: 5.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: 0.115
+      command: 10.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: 0.340
+      command: 15.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: 1.158
+      command: 20.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: 1.583
+      command: 25.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: 1.884
+      command: 30.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: 2.146
+      command: 35.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: 2.251
+      command: 40.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: 2.261
+      command: 45.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: 3.170
+      command: 50.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: 3.857
+      command: 60.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: 4.512
+      command: 70.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: 5.198
+      command: 80.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: 5.836
+      command: 90.0
+    }
+    calibration {
+      speed: 20.0
+      acceleration: 6.486
+      command: 100.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: -5.464
+      command: -100.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: -4.714
+      command: -85.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: -3.967
+      command: -70.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: -3.464
+      command: -60.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: -2.935
+      command: -50.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: -2.682
+      command: -45.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: -2.431
+      command: -40.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: -2.235
+      command: -35.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: -1.985
+      command: -30.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: -1.735
+      command: -25.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: -1.486
+      command: -20.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: -1.171
+      command: -15.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: -0.965
+      command: -10.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: -0.823
+      command: -6.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: -0.697
+      command: -5.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: -0.687
+      command: -3.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: -0.597
+      command: 0.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: -0.138
+      command: 5.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: 0.115
+      command: 10.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: 0.340
+      command: 15.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: 0.456
+      command: 20.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: 1.583
+      command: 25.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: 1.884
+      command: 30.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: 2.051
+      command: 35.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: 2.182
+      command: 40.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: 2.192
+      command: 45.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: 3.006
+      command: 50.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: 3.670
+      command: 60.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: 4.313
+      command: 70.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: 4.969
+      command: 80.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: 5.582
+      command: 90.0
+    }
+    calibration {
+      speed: 22.0
+      acceleration: 6.188
+      command: 100.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: -5.510
+      command: -100.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: -4.762
+      command: -85.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: -4.011
+      command: -70.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: -3.514
+      command: -60.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: -2.989
+      command: -50.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: -2.738
+      command: -45.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: -2.490
+      command: -40.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: -2.277
+      command: -35.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: -2.034
+      command: -30.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: -1.792
+      command: -25.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: -1.540
+      command: -20.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: -1.224
+      command: -15.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: -1.004
+      command: -10.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: -0.839
+      command: -6.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: -0.727
+      command: -5.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: -0.714
+      command: -3.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: -0.597
+      command: 0.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: -0.141
+      command: 5.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: 0.115
+      command: 10.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: 0.340
+      command: 15.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: 0.456
+      command: 20.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: 0.732
+      command: 25.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: 1.884
+      command: 30.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: 2.051
+      command: 35.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: 2.114
+      command: 40.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: 2.124
+      command: 45.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: 2.848
+      command: 50.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: 3.475
+      command: 60.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: 4.098
+      command: 70.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: 4.722
+      command: 80.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: 5.262
+      command: 90.0
+    }
+    calibration {
+      speed: 24.0
+      acceleration: 5.789
+      command: 100.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: -5.510
+      command: -100.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: -4.791
+      command: -85.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: -4.046
+      command: -70.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: -3.548
+      command: -60.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: -3.045
+      command: -50.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: -2.797
+      command: -45.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: -2.547
+      command: -40.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: -2.317
+      command: -35.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: -2.073
+      command: -30.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: -1.831
+      command: -25.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: -1.587
+      command: -20.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: -1.275
+      command: -15.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: -1.055
+      command: -10.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: -0.875
+      command: -6.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: -0.779
+      command: -5.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: -0.729
+      command: -3.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: -0.597
+      command: 0.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: -0.198
+      command: 5.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: 0.115
+      command: 10.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: 0.340
+      command: 15.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: 0.456
+      command: 20.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: 0.732
+      command: 25.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: 1.003
+      command: 30.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: 2.037
+      command: 35.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: 2.047
+      command: 40.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: 2.057
+      command: 45.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: 2.642
+      command: 50.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: 3.224
+      command: 60.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: 3.789
+      command: 70.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: 4.353
+      command: 80.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: 4.851
+      command: 90.0
+    }
+    calibration {
+      speed: 26.0
+      acceleration: 5.338
+      command: 100.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: -5.510
+      command: -100.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: -4.791
+      command: -85.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: -4.046
+      command: -70.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: -3.548
+      command: -60.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: -3.045
+      command: -50.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: -2.797
+      command: -45.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: -2.547
+      command: -40.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: -2.361
+      command: -35.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: -2.118
+      command: -30.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: -1.866
+      command: -25.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: -1.618
+      command: -20.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: -1.275
+      command: -15.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: -1.080
+      command: -10.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: -0.909
+      command: -6.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: -0.811
+      command: -5.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: -0.761
+      command: -3.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: -0.614
+      command: 0.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: -0.261
+      command: 5.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: 0.068
+      command: 10.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: 0.340
+      command: 15.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: 0.456
+      command: 20.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: 0.732
+      command: 25.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: 1.003
+      command: 30.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: 1.260
+      command: 35.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: 1.804
+      command: 40.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: 2.030
+      command: 45.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: 2.352
+      command: 50.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: 2.920
+      command: 60.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: 3.434
+      command: 70.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: 3.953
+      command: 80.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: 4.440
+      command: 90.0
+    }
+    calibration {
+      speed: 28.0
+      acceleration: 4.866
+      command: 100.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: -5.510
+      command: -100.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: -4.791
+      command: -85.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: -4.046
+      command: -70.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: -3.548
+      command: -60.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: -3.045
+      command: -50.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: -2.797
+      command: -45.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: -2.547
+      command: -40.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: -2.361
+      command: -35.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: -2.118
+      command: -30.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: -1.866
+      command: -25.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: -1.618
+      command: -20.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: -1.275
+      command: -15.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: -1.080
+      command: -10.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: -0.909
+      command: -6.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: -0.811
+      command: -5.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: -0.761
+      command: -3.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: -0.614
+      command: 0.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: -0.261
+      command: 5.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: 0.068
+      command: 10.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: 0.324
+      command: 15.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: 0.456
+      command: 20.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: 0.732
+      command: 25.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: 1.003
+      command: 30.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: 1.260
+      command: 35.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: 1.623
+      command: 40.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: 1.876
+      command: 45.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: 2.112
+      command: 50.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: 2.577
+      command: 60.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: 3.059
+      command: 70.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: 3.533
+      command: 80.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: 3.850
+      command: 90.0
+    }
+    calibration {
+      speed: 30.0
+      acceleration: 4.115
+      command: 100.0
+    }
+  }
+}
